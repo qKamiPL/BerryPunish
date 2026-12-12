@@ -1,0 +1,91 @@
+name: BerryPunish
+version: 1.0.0
+main: pl.berrysmp.berrypunish.BerryPunishPlugin
+api-version: '1.21.11'
+author: BerrySMP
+description: Donut-style moderation and punishment system for BerrySMP.
+
+commands:
+  ban:
+    description: Permanently bans a player.
+    usage: /ban <gracz> [powód]
+  tempban:
+    description: Temporarily bans a player.
+    usage: /tempban <gracz> <czas> [powód]
+    aliases: [tban]
+  unban:
+    description: Removes an active ban.
+    usage: /unban <gracz>
+  mute:
+    description: Permanently mutes a player.
+    usage: /mute <gracz> [powód]
+  tempmute:
+    description: Temporarily mutes a player.
+    usage: /tempmute <gracz> <czas> [powód]
+    aliases: [tmute]
+  unmute:
+    description: Removes an active mute.
+    usage: /unmute <gracz>
+  kick:
+    description: Kicks a player from the server.
+    usage: /kick <gracz> [powód]
+  warn:
+    description: Gives a warning to a player.
+    usage: /warn <gracz> [powód]
+  history:
+    description: Shows a player's punishment history.
+    usage: /history <gracz>
+    aliases: [historia]
+  check:
+    description: Checks active punishments.
+    usage: /check <gracz>
+    aliases: [sprawdz]
+  punish:
+    description: Opens the punishment GUI for a player.
+    usage: /punish <gracz> [powód]
+    aliases: [p]
+
+permissions:
+  berrypunish.admin:
+    description: Grants all BerryPunish permissions.
+    default: op
+    children:
+      berrypunish.ban: true
+      berrypunish.tempban: true
+      berrypunish.unban: true
+      berrypunish.mute: true
+      berrypunish.tempmute: true
+      berrypunish.unmute: true
+      berrypunish.kick: true
+      berrypunish.warn: true
+      berrypunish.history: true
+      berrypunish.check: true
+      berrypunish.gui: true
+  berrypunish.ban:
+    default: op
+  berrypunish.tempban:
+    default: op
+  berrypunish.unban:
+    default: op
+  berrypunish.mute:
+    default: op
+  berrypunish.tempmute:
+    default: op
+  berrypunish.unmute:
+    default: op
+  berrypunish.kick:
+    default: op
+  berrypunish.warn:
+    default: op
+  berrypunish.history:
+    default: op
+  berrypunish.check:
+    default: op
+  berrypunish.gui:
+    default: op
+  berrypunish.exempt:
+    description: Prevents this player from being punished by staff without override permission.
+    default: false
+  berrypunish.override:
+    description: Allows punishing players with berrypunish.exempt.
+    default: op
