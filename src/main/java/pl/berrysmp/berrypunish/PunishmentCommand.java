@@ -30,7 +30,7 @@ public final class PunishmentCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String name = command.getName().toLowerCase(Locale.ROOT);
-        String permission = "berrypunish." + name;
+        String permission = name.equals("punish") ? "berrypunish.gui" : "berrypunish." + name;
         if (!sender.hasPermission(permission) && !sender.hasPermission("berrypunish.admin")) {
             sender.sendMessage(plugin.message("no-permission", Map.of()));
             return true;
@@ -144,7 +144,7 @@ public final class PunishmentCommand implements CommandExecutor, TabCompleter {
         if (!validateTarget(sender, target, args[0])) return;
         List<Punishment> history = plugin.punishments().getHistory(target.getUniqueId());
         if (history.isEmpty()) {
-            sender.sendMessage(plugin.message("no-history", Map.of("player", plugin.safeName(target)));
+            sender.sendMessage(plugin.message("no-history", Map.of("player", plugin.safeName(target))));
             return;
         }
         sender.sendMessage(plugin.message("history-header", Map.of("player", plugin.safeName(target))));
